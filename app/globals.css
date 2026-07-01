@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-coffee-dark: #2C1810;
+    --color-coffee-medium: #6F4E37;
+    --color-coffee-light: #A67B5B;
+    --color-cream: #F5E6D3;
+    --color-gold: #C6A866;
+    --color-gold-light: #D4B978;
+  }
+  
+  body {
+    @apply bg-cream text-coffee-dark;
+  }
+}
+
+@layer components {
+  .gradient-coffee {
+    @apply bg-gradient-to-br from-coffee-dark via-coffee-medium to-coffee-light;
+  }
+  
+  .gradient-gold {
+    @apply bg-gradient-to-r from-gold to-gold-light;
+  }
+  
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-coffee-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-coffee-medium);
+}
